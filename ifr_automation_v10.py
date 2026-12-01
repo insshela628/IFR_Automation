@@ -60,6 +60,29 @@ import shutil
 import fnmatch
 import time
 from pathlib import Path
+
+
+# 母图写盘台账 (2026-11-25 audit): 就地 Save 会覆盖 1. Native 母图 → 跟 pm-automation 的 quick_edit 写同一份
+#   logs/dwg_write_audit.jsonl、同一格式 {ts, writer, host, path, fp_before, fp_after, note}, 核对轮据此分辨
+#   「流水线存的」还是「人存的」(11-20 PLN-005 QA 云线被一次存盘冲掉, 查不出是谁)。不 import quick_edit (管线不依赖决策层)。
+_DWG_AUDIT = Path(__file__).resolve().parents[2] / "L04-decision" / "pm-automation" / "logs" / "dwg_write_audit.jsonl"
+
+
+def _dwg_write_audit(doc, note: str = "") -> None:
+    """就地 Save 之后调: doc = COM 文档 (取 FullName) 或路径。永不抛。"""
+    try:
+        import socket
+        path = str(doc) if isinstance(doc, (str, Path)) else str(doc.FullName)
+        lp = path if path.startswith("\\\\?\\") or len(path) < 240 else "\\\\?\\" + path
+        st = os.stat(lp)
+        if not _DWG_AUDIT.parent.is_dir():
+            return
+        with open(_DWG_AUDIT, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "writer": "ifr_v10", "host": socket.gethostname(),
+                                "path": path.replace("\\\\?\\", ""), "fp_before": "",
+                                "fp_after": f"{st.st_size}|{int(st.st_mtime)}", "note": note}, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
 from datetime import datetime, timedelta
 from typing import List, Dict, Tuple, Optional, Set
 from collections import defaultdict
@@ -7725,6 +7748,7 @@ class IFCManager(IFCStampMixin):
             if not save_ok:
                 try:
                     self._com_retry(lambda: doc.Save())
+                    _dwg_write_audit(doc, 'in-place Save')
                     time.sleep(2)
                     self._com_retry(lambda: doc.SaveAs(str(save_path)))
                     save_ok = True
@@ -7771,6 +7795,7 @@ class IFCManager(IFCStampMixin):
                 try:
                     # Save in-place (overwrite source) as last resort for DWG
                     self._com_retry(lambda: doc.Save())
+                    _dwg_write_audit(doc, 'in-place Save')
                     print(f"    ⚠ DWG 已就地保存（覆盖源文件）")
                     save_path = Path(doc.FullName)
                     save_ok = True
@@ -9156,6 +9181,7 @@ class PanelIFCManager(IFCStampMixin):
                                             _moved = True
                                             try:
                                                 _reloc._com_retry(lambda: _d.Save())
+                                                _dwg_write_audit(_d, 'in-place Save')
                                                 time.sleep(2)
                                             except Exception:
                                                 pass
@@ -10702,8 +10728,21 @@ class ApprovedIFCManager(IFCStampMixin):
             shutil.copy2(str(to_long_path(pdf)), str(old))
             try:
                 if mode == 'replot':
+                    # A PDF held open (Acrobat) can't be overwritten: PUBLISH leaves the old file,
+                    # the size-stable wait sees it and "succeeds", and the source mark below then
+                    # hides the stale PDF from every later check (GG38 SLD-001 2026-12-01).
+                    try:
+                        with open(to_long_path(pdf), 'r+b'):
+                            pass
+                    except OSError:
+                        res['errors'].append(f"{key}: `{pdf.name}` 被占用(Acrobat 开着?) —— 关掉再跑, 没重出")
+                        continue
+                    before = Path(to_long_path(pdf)).stat().st_mtime
                     acad = ifc_mgr._get_acad()
                     ok = ifc_mgr._publish_single_pdf(acad, dw, pdf)
+                    if ok and Path(to_long_path(pdf)).stat().st_mtime <= before:
+                        ok = False
+                        res['errors'].append(f"{key}: PUBLISH 报成功但 PDF 没被重写 (mtime 未变)")
                     if not ok:
                         shutil.copy2(str(old), str(to_long_path(pdf)))
                         res['errors'].append(f"{key}: PUBLISH 失败, 旧 PDF 已放回")
@@ -14584,6 +14623,7 @@ class AsBuiltManager(IFCManager):
                         total_fixed += 1
                         try:
                             self._com_retry(lambda: doc.Save())
+                            _dwg_write_audit(doc, 'in-place Save')
                             time.sleep(2)
                         except Exception:
                             pass
@@ -14658,6 +14698,7 @@ class AsBuiltManager(IFCManager):
                     break
                 try:
                     self._com_retry(lambda: doc.Save())
+                    _dwg_write_audit(doc, 'in-place Save')
                     time.sleep(2)
                 except Exception:
                     pass
@@ -15041,6 +15082,7 @@ class AsBuiltManager(IFCManager):
             if not save_ok:
                 try:
                     self._com_retry(lambda: doc.Save())
+                    _dwg_write_audit(doc, 'in-place Save')
                     time.sleep(2)
                     self._com_retry(lambda: doc.SaveAs(str(save_path)))
                     save_ok = True
@@ -15062,6 +15104,7 @@ class AsBuiltManager(IFCManager):
                 print(f"    SaveAs 全部失败 — 尝试就地 Save + 直接导出 PDF...")
                 try:
                     self._com_retry(lambda: doc.Save())
+                    _dwg_write_audit(doc, 'in-place Save')
                     time.sleep(3)
                     save_path = Path(doc.FullName)
                     save_ok = True
