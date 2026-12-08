@@ -441,8 +441,8 @@ The cross-project INVARIANTS live in skill `asbuilt-ifr-stamp-standard` (QA crit
 - **Trigger**: `/panel_ifc` no args → project selection → approved mode. `/panel_ifc <folder>` → existing panel flow.
 - **Scan**: `13. Client Sharepoint/1.IFR/{1.Report, 2.Drawing}/` for `-Approved` suffix PDFs
 - **Archive**: Move detected files to `Approved to IFC/` subfolder; merge with already-archived files
-- **Native mapping**: Extract doc-ID → find matching folder in `1. Native/` (flat or nested)
-- **DWG cleanup**: Keep latest IFR DWG + IFC DWGs, move outdated to SS/
+- **Native mapping**: Extract doc-ID → find matching folder in `1. Native/` (flat or nested). No Native folder, or only an empty placeholder (NSW113 C-PLN-012 "Reserved") → `_find_report_drawing_folder`: the `_REPORT_DRAWING_SOURCES` report folder holding a DWG of that doc-id (mainv3 rule 2b). In a report folder `_scan_native_dwgs` only takes DWGs carrying that doc-id, and the description comes from the existing IFC DWG (else the latest IFR DWG), so a rebuilt IFC keeps the designer's name (`…Provided_by_OEM_Rev0_IFC`). Before 2026-12-08 these drawings printed "未找到 Native 文件夹" and were neither converted nor cleaned.
+- **DWG cleanup**: Keep latest IFR DWG + IFC DWGs, move outdated to the folder's existing SS/Superseded (none yet → `Superseded`). Same for report-folder drawings; the daily `native_tidy` (`tidy_report_drawings`) covers them between IFC runs
 - **Convert**: Delegate to `IFCManager.convert_to_ifc()` (stamp + SaveAs + PDF export)
 - **IFC version cleanup** (Step 4b): After conversion, `VersionManager.process_directory()` on `4. IFC(Client)/` — moves old revisions (e.g. `_Rev0_IFC.pdf` superseded by `_Rev1_IFC.pdf`) to `SS/`. Runs BEFORE deliverable update so Excel reflects latest revision.
 - **Incremental**: PDF-only check in `4. IFC(Client)/` (no mtime); skipped items can be force-reconverted via bot button

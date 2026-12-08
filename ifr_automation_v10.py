@@ -2170,9 +2170,9 @@ class VersionManager:
     def _find_ss_folder(target_dir: Path) -> Path:
         """Find existing SS/Superseded/Superceded folder, or return default SS/ path."""
         try:
-            for item in target_dir.iterdir():
-                if item.is_dir() and item.name.lower() in ('ss', 'superseded', 'superceded'):
-                    return item
+            for e in os.scandir(to_long_path(target_dir)):
+                if e.is_dir() and e.name.lower() in ('ss', 'superseded', 'superceded'):
+                    return target_dir / e.name
         except (OSError, PermissionError):
             pass
         return target_dir / 'SS'
@@ -10129,6 +10129,17 @@ class FileHealthChecker:
         return stats
 
 
+# Drawings filed beside their report, not in 1. Native (mainv3 §5.3 rule 2b). The
+# folder carries the REPORT doc-id; each DWG carries its own DRAWING doc-id. Shared by
+# the IFC-time locate/cleanup (ApprovedIFCManager) and AS BUILT / daily tidy.
+_REPORT_DRAWING_SOURCES = [
+    "Design/Engineering/2. Calcs & Reports/Reports/Civil & Structure",
+    "Design/Engineering/2. Calcs & Reports/Reports/Electrical",
+    "2. Calcs & Reports/Reports/Civil & Structure",
+    "2. Calcs & Reports/Reports/Electrical",
+]
+
+
 class ApprovedIFCManager(IFCStampMixin):
     """Detect approved IFR files, archive them, locate Native DWGs, convert to IFC.
 
@@ -10345,6 +10356,19 @@ class ApprovedIFCManager(IFCStampMixin):
           2. One level deep: children of children (nested Category/DocFolder/)
         Uses _parse_folder_name() to extract doc-ID from folder names.
         """
+        hit = self._find_native_folder_only(doc_id)
+        if hit is not None:
+            try:
+                if any(e.is_file() and e.name.lower().endswith('.dwg')
+                       for e in os.scandir(to_long_path(hit))):
+                    return hit
+            except OSError:
+                return hit
+        # No Native folder, or an empty placeholder one (NSW113 C-PLN-012 "Reserved" while
+        # the Steel Platform drawing lives in its report folder) → the report folders.
+        return self._find_report_drawing_folder(doc_id) or hit
+
+    def _find_native_folder_only(self, doc_id: str) -> Optional[Path]:
         doc_id_upper = doc_id.upper()
 
         # Level 1: direct children
@@ -10381,6 +10405,30 @@ class ApprovedIFCManager(IFCStampMixin):
 
         return None
 
+    def _find_report_drawing_folder(self, doc_id: str) -> Optional[Path]:
+        """Fallback: the report folder holding a DWG of this doc-id (mainv3 rule 2b).
+        Foundation/structural drawings never get a Native folder, so without this the
+        IFC run printed "未找到 Native 文件夹" and neither converted nor cleaned them
+        (GG38 RPT-006 kept PLN-009 RevA..F loose, PM 2026-12-08)."""
+        want = doc_id.upper()
+        for rel in _REPORT_DRAWING_SOURCES:
+            root = self.project_path / rel
+            try:
+                kids = sorted(e.name for e in os.scandir(to_long_path(root)) if e.is_dir())
+            except OSError:
+                continue
+            for name in kids:
+                if _RE_DEAD_DIR.match(name):
+                    continue
+                try:
+                    for e in os.scandir(to_long_path(root / name)):
+                        if (e.is_file() and e.name.lower().endswith('.dwg')
+                                and (_extract_doc_id_standalone(e.name) or '').upper() == want):
+                            return root / name
+                except OSError:
+                    continue
+        return None
+
     def _scan_native_dwgs(self, folder: Path, doc_id: str) -> Optional[Dict]:
         """Scan a Native folder for DWGs and identify the latest IFR revision.
 
@@ -10391,13 +10439,22 @@ class ApprovedIFCManager(IFCStampMixin):
         ifr_dwgs = []   # (path, revision_letter)
         ifc_dwgs = []   # (path, revision_number)
         other_dwgs = []  # paths
+        mtimes: Dict[Path, float] = {}
+        # A report folder (named by the REPORT doc-id) holds drawings of other doc-ids:
+        # only this drawing's DWGs belong to it, and its description comes from the DWG.
+        folder_id, _ = _parse_folder_name(folder.name)
+        shared = (folder_id or '').upper() != doc_id.upper()
 
-        try:
-            for f in folder.iterdir():
-                if not f.is_file() or f.suffix.lower() != '.dwg':
+        try:   # scandir on the \\?\ form: report-folder DWG paths run past 260 chars
+            for e in os.scandir(to_long_path(folder)):
+                if not e.is_file() or not e.name.lower().endswith('.dwg'):
                     continue
-                if f.name.startswith('~$'):
+                if e.name.startswith('~$'):
                     continue
+                if shared and (_extract_doc_id_standalone(e.name) or '').upper() != doc_id.upper():
+                    continue
+                f = folder / e.name
+                mtimes[f] = e.stat().st_mtime
                 rev_type, revision = _classify_dwg(f.name)
                 if rev_type == 'IFR':
                     ifr_dwgs.append((f, revision))
@@ -10422,7 +10479,7 @@ class ApprovedIFCManager(IFCStampMixin):
         else:
             # No IFR-classified DWGs — use most recently modified OTHER DWG as source
             # (handles DWGs without explicit revision suffix like "GG31-C-PLN-004-Road Pavement.dwg")
-            other_dwgs_sorted = sorted(other_dwgs, key=lambda f: f.stat().st_mtime, reverse=True)
+            other_dwgs_sorted = sorted(other_dwgs, key=lambda f: mtimes[f], reverse=True)
             latest_ifr = other_dwgs_sorted[0]
             latest_rev = ''
             other_dwgs = other_dwgs_sorted[1:]  # remaining others may be cleaned up
@@ -10430,8 +10487,14 @@ class ApprovedIFCManager(IFCStampMixin):
         # Check existing IFC revision from IFC output folder
         existing_ifc_rev = self._get_existing_ifc_rev(doc_id)
 
-        # Extract description from folder name
-        _, description = _parse_folder_name(folder.name)
+        # Description: the doc folder's name — or, in a shared report folder, the drawing's
+        # own DWG (the folder's title is the report's). Prefer an existing IFC DWG so a
+        # rebuilt IFC keeps the name the designer's IFC already has.
+        if shared or self.native_root not in folder.parents:   # any report-folder drawing
+            named = [p for p, _ in sorted(ifc_dwgs, key=lambda x: -x[1])] + [latest_ifr]
+            _, description = _parse_folder_name(re.sub(r'(?i)_IFC$', '', named[0].stem))
+        else:
+            _, description = _parse_folder_name(folder.name)
 
         return {
             'doc_id': doc_id,
@@ -10513,6 +10576,8 @@ class ApprovedIFCManager(IFCStampMixin):
         # reuse an existing Superseded/Superceded/SS — a hardcoded 'SS' minted a 2nd
         # archive beside 'Superseded' (GG38 003/005/017, 2026-11-06).
         ss_folder = VersionManager._find_ss_folder(dwg_info['folder'])
+        if ss_folder.name == 'SS' and not to_long_path(ss_folder).is_dir():
+            ss_folder = dwg_info['folder'] / 'Superseded'   # none yet → the canonical name
         moved = []
 
         if self.dry_run:
@@ -10530,7 +10595,7 @@ class ApprovedIFCManager(IFCStampMixin):
         for f in to_move:
             try:
                 dest = ss_folder / f.name
-                if dest.exists():
+                if to_long_path(dest).exists():   # bare exists() is False past 260 → overwrite
                     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
                     dest = ss_folder / f"{f.stem}_{ts}{f.suffix}"
                 shutil.move(str(to_long_path(f)), str(to_long_path(dest)))
@@ -11838,12 +11903,7 @@ class AsBuiltManager(IFCManager):
     # the rule universal for any future project created via /new_project (which,
     # per SSOT mainv3.md rule 2b, files foundation/structural Civil drawings into
     # Reports/Civil & Structure rather than 1. Native).
-    _EXTRA_DRAWING_SOURCES = [
-        "Design/Engineering/2. Calcs & Reports/Reports/Civil & Structure",
-        "Design/Engineering/2. Calcs & Reports/Reports/Electrical",
-        "2. Calcs & Reports/Reports/Civil & Structure",
-        "2. Calcs & Reports/Reports/Electrical",
-    ]
+    _EXTRA_DRAWING_SOURCES = _REPORT_DRAWING_SOURCES
 
     _SAME_DIR_AB_OUTPUTS = {
         "Design/Engineering/1. Drawings/5. As Built",
