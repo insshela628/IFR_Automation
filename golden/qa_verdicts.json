@@ -1,169 +1,247 @@
 {
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-001_Civil Site Layout Plan_AsBuilt.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-001 REV 2 Civil Site Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-001",
-    "size": 2741999,
+    "size": 2697014,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-002 REV 1 Site Coordinates design Civil Scope_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-001 REV 3 Civil Site Layout Plan_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-001",
+    "size": 2699954,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-002 REV 1 Site Coordinates design Civil Scope_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-002",
     "size": 685626,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-002 REV 1 Site Coordinates design Equipment Scope_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-002 REV 1 Site Coordinates design Equipment Scope_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-002",
     "size": 625718,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-003_REV 1 Fence & Gate Layout Plan_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-002 REV 2 Site Coordinates design Civil Scope_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-002",
+    "size": 718017,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-002 REV 2 Site Coordinates design Equipment Scope_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-002",
+    "size": 626410,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-003 REV 2 Fence & Gate Layout Plan_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-003",
+    "size": 441017,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-003_REV 1 Fence & Gate Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-003",
     "size": 443287,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-004 REV 1 External Road site entrance Internal Track Hardstands Layout Plan_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-004 REV 1 External Road site entrance Internal Track Hardstands Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-004",
     "size": 547892,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-005 REV 1 Trench Alignment Layout Plan_AS BUILT.pdf": {
-    "doc_id": "NSW153-C-PLN-005",
-    "size": 3970157,
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-004-01 REV 2 Track Hardstand_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-004",
+    "size": 579083,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-006 REV 1 MVPS Foundation_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-005 REV 1 Trench Alignment Layout Plan_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-005",
+    "size": 3146825,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-006 REV 1 MVPS Foundation_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-006",
     "size": 699028,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-007 REV 1 DC Combiner Support_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-007 REV 1 DC Combiner Support_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-007",
     "size": 243595,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-008 REV 1 HVSB Foundation_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-008 REV 2 HVSB Foundation_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-008",
-    "size": 933832,
+    "size": 957074,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-009 REV 1 BESS Foundation_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-009 REV 1 BESS Foundation_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-009",
     "size": 951507,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-010 REV 1 LC Foundation_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-010 REV 1 LC Foundation_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-010",
     "size": 390815,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-011 REV 1 EIP Foundation_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-011 REV 1 EIP Foundation_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-011",
     "size": 385858,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-013 REV 1 Light Pole Foundation_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-013 REV 1 Light Pole Foundation_AS BUILT.pdf": {
     "doc_id": "NSW153-C-PLN-013",
     "size": 161961,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-SEC-02 REV 1 Surface Profile SectionConsolidated to Road Layout_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-014 REV 1_Water Tank Foundation_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-014",
+    "size": 571771,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-PLN-015 REV 1_Water Pump Foundation_AS BUILT.pdf": {
+    "doc_id": "NSW153-C-PLN-015",
+    "size": 472904,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-C-SEC-02 REV 1 Surface Profile SectionConsolidated to Road Layout_AS BUILT.pdf": {
     "doc_id": "NSW153-C-SEC-02",
     "size": 3838209,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-001 REV 1 Auxiliary Cable Block Diagram_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-001 REV 1 Auxiliary Cable Block Diagram_AS BUILT.pdf": {
     "doc_id": "NSW153-E-BLD-001",
     "size": 126387,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-002 REV1 Earthing Block Diagram_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-002 REV 2 Earthing Block Diagram_AS BUILT (Shela Zhou's conflicted copy 2026-07-23).pdf": {
+    "doc_id": "NSW153-E-BLD-002",
+    "size": 420989,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-002 REV 2 Earthing Block Diagram_AS BUILT.pdf": {
+    "doc_id": "NSW153-E-BLD-002",
+    "size": 437095,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-002 REV1 Earthing Block Diagram_AS BUILT.pdf": {
     "doc_id": "NSW153-E-BLD-002",
     "size": 422390,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-003 REV1 Communication Block Diagram_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-BLD-003 REV1 Communication Block Diagram_AS BUILT.pdf": {
     "doc_id": "NSW153-E-BLD-003",
     "size": 280486,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-CFG-001 REV 1 String Configuration_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-CFG-001 REV 1 String Configuration_AS BUILT.pdf": {
     "doc_id": "NSW153-E-CFG-001",
-    "size": 345410,
+    "size": 343983,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-CFG-002 REV 1 DC Combiner Box Configuration_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-CFG-002 REV 1 DC Combiner Box Configuration_AS BUILT.pdf": {
     "doc_id": "NSW153-E-CFG-002",
     "size": 293092,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-001 REV1 DC Cable Route Layout Plan_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-001 REV 2 DC Cable Route Layout Plan_AS BUILT.pdf": {
+    "doc_id": "NSW153-E-PLN-001",
+    "size": 2356059,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-001 REV1 DC Cable Route Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-E-PLN-001",
     "size": 2541070,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-002 REV1 Earth Cable Route Layout Plan_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-002 REV 2 Earth Cable Route Layout Plan_AS BUILT.pdf": {
+    "doc_id": "NSW153-E-PLN-002",
+    "size": 1294489,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-002 REV1 Earth Cable Route Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-E-PLN-002",
     "size": 1330504,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-003 REV 1 Communication Cable Route Layout Plan_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-003 REV 1 Communication Cable Route Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-E-PLN-003",
-    "size": 1564542,
+    "size": 1596672,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-004 REV 1 HV Cable Route Layout Plan_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-004 REV 1 HV Cable Route Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-E-PLN-004",
-    "size": 889475,
+    "size": 924109,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-008 REV 1 CCTV Layout Plan_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-008 REV 1 CCTV Layout Plan_AS BUILT.pdf": {
     "doc_id": "NSW153-E-PLN-008",
     "size": 906329,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-SLD-001 REV1 Single Line Diagram_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-PLN-008 REV 2 CCTV Layout Plan_AS BUILT.pdf": {
+    "doc_id": "NSW153-E-PLN-008",
+    "size": 872512,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-E-SLD-001 REV1 Single Line Diagram_AS BUILT.pdf": {
     "doc_id": "NSW153-E-SLD-001",
     "size": 310770,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-GAD-001 REV 1 MVPS Cable Connection Details_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-GAD-001 REV 1 MVPS Cable Connection Details_AS BUILT.pdf": {
     "doc_id": "NSW153-GAD-001",
-    "size": 911612,
+    "size": 910772,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-GAD-003 REV 1 HVSB Earth Connection Details_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-GAD-002 REV 1 Array DC Combiner Box Earth Connection Details_AS BUILT.pdf": {
+    "doc_id": "NSW153-GAD-002",
+    "size": 284086,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-GAD-003 REV 2 HVSB Earth Connection Details_AS BUILT.pdf": {
     "doc_id": "NSW153-GAD-003",
-    "size": 521143,
+    "size": 489800,
     "warnings": [],
     "verdict": "PASS"
   },
-  "1.NSW/NSW 153 - Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-GAD-004 REV 1 MVPS Earth Connection Details_AS BUILT.pdf": {
+  "1.NSW/Coleambally #2/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/NSW153-GAD-004 REV 1 MVPS Earth Connection Details_AS BUILT.pdf": {
     "doc_id": "NSW153-GAD-004",
-    "size": 436283,
+    "size": 435183,
     "warnings": [],
     "verdict": "PASS"
   },
@@ -472,9 +550,132 @@
     "warnings": [],
     "verdict": "PASS"
   },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-001_Civil Site Layout Plan_RevD-AsBuilt.pdf": {
+    "doc_id": "GG23-C-PLN-001",
+    "size": 2125128,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-002-1 Civil Coordinate Design_revC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-002",
+    "size": 508177,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-002-1 Fence Coordinate Design_revC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-002",
+    "size": 331018,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-002-3 Electrical Coordinate Design_revD_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-002",
+    "size": 825570,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-003_Fence & Gate Layout Plan_RevC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-003",
+    "size": 323326,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-004_Track Hardstand_RevD_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-004",
+    "size": 458978,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-005_Trench Alignment Layout Plan_RevE_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-005",
+    "size": 3431559,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-006_MVPS Foundation_RevC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-006",
+    "size": 607688,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-007_DC Combiner Support_RevE_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-007",
+    "size": 246318,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-008_HVSB Foundation_RevC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-008",
+    "size": 919228,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-009_BESS Foundation_RevC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-009",
+    "size": 951527,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-010_LC Foundation_RevC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-010",
+    "size": 235471,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-011_EIP Foundation_RevC_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-011",
+    "size": 325225,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-013_Light Pole Foundation_REV C_AS BUILT.pdf": {
+    "doc_id": "GG23-C-PLN-013",
+    "size": 162235,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-BLD-001_Auxiliary Cable Block Diagram_RevE_AS BUILT.pdf": {
+    "doc_id": "GG23-E-BLD-001",
+    "size": 281069,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-PLN-001_DC Cable Route Layout Plan_RevC_asBuilt.pdf": {
+    "doc_id": "GG23-E-PLN-001",
+    "size": 2017944,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-PLN-003-COMMNUNICATION CABLE ROUTE PLAN_rC_asbuilt.pdf": {
+    "doc_id": "GG23-E-PLN-003",
+    "size": 1192666,
+    "warnings": [
+      "Page 1: \"FOR CONSTRUCTION\" 残留 — IFC 印章未清除",
+      "Page 1: 缺少 AS BUILT 印章",
+      "Page 2: \"FOR CONSTRUCTION\" 残留 — IFC 印章未清除",
+      "Page 2: 缺少 AS BUILT 印章",
+      "Page 3: \"FOR CONSTRUCTION\" 残留 — IFC 印章未清除",
+      "Page 3: 缺少 AS BUILT 印章"
+    ],
+    "verdict": "RETRYABLE"
+  },
+  "2.SA/1.Completed/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-SLD-001_Single Line Diagram_RevF_AsBuilt.pdf": {
+    "doc_id": "GG23-E-SLD-001",
+    "size": 254511,
+    "warnings": [
+      "Page 1: 印章漂浮在图面中部、未贴页边 (x 79%-92%, y 77%-87%) [需人工检查]"
+    ],
+    "verdict": "ESCALATE"
+  },
   "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-C-PLN-001 REV 1 Civil Site Layout Plan_AS BUILT.pdf": {
     "doc_id": "GG31-C-PLN-001",
     "size": 2328820,
+    "warnings": [],
+    "verdict": "PASS"
+  },
+  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-C-PLN-002 REV 1 Site Coordinates design Civil Scope_AS BUILT.pdf": {
+    "doc_id": "GG31-C-PLN-002",
+    "size": 1602991,
     "warnings": [],
     "verdict": "PASS"
   },
@@ -496,9 +697,9 @@
     "warnings": [],
     "verdict": "PASS"
   },
-  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-C-PLN-006 Rev1 MV Power Station (MVPS) Foundation Plan_AS BUILT.pdf": {
+  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-C-PLN-006 REV 1 MV Power Station MVPS Foundation Plan_AS BUILT.pdf": {
     "doc_id": "GG31-C-PLN-006",
-    "size": 1137497,
+    "size": 1137537,
     "warnings": [
       "Page 1: 印章压住标题栏 (title block) — 自动避让无空位 [需人工检查]"
     ],
@@ -524,19 +725,23 @@
     "warnings": [],
     "verdict": "PASS"
   },
+  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-C-PLN-013 REV 1 Light Pole Foundation_AS BUILT.pdf": {
+    "doc_id": "GG31-C-PLN-013",
+    "size": 273793,
+    "warnings": [],
+    "verdict": "PASS"
+  },
   "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-C-RPT-004 REV 1 Stormwater Drainage System Design_AS BUILT.pdf": {
     "doc_id": "GG31-C-RPT-004",
     "size": 928885,
     "warnings": [],
     "verdict": "PASS"
   },
-  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-BLD-001_Auxiliary Cable Block Diagram_Rev1_AS BUILT.pdf": {
+  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-BLD-001 REV 2 Auxiliary Cable Block Diagram_AS BUILT.pdf": {
     "doc_id": "GG31-E-BLD-001",
-    "size": 196249,
-    "warnings": [
-      "Page 1: 印章压住标题栏 (title block) — 自动避让无空位 [需人工检查]"
-    ],
-    "verdict": "ESCALATE"
+    "size": 205157,
+    "warnings": [],
+    "verdict": "PASS"
   },
   "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-BLD-002 REV 1 Earthing Block Diagram_AS BUILT.pdf": {
     "doc_id": "GG31-E-BLD-002",
@@ -544,7 +749,7 @@
     "warnings": [],
     "verdict": "PASS"
   },
-  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-BLD-003_Communication_Block_Diagram_Rev1_AS BUILT.pdf": {
+  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-BLD-003 REV 1 Communication Block Diagram_AS BUILT.pdf": {
     "doc_id": "GG31-E-BLD-003",
     "size": 402978,
     "warnings": [],
@@ -552,7 +757,7 @@
   },
   "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-PLN-001 REV 1 DC Cable Route Layout Plan_AS BUILT.pdf": {
     "doc_id": "GG31-E-PLN-001",
-    "size": 927339,
+    "size": 747001,
     "warnings": [],
     "verdict": "PASS"
   },
@@ -574,9 +779,20 @@
     "warnings": [],
     "verdict": "PASS"
   },
+  "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-SCH-001 REV 0 Cable Schedule DC Cable_AS BUILT.pdf": {
+    "doc_id": "GG31-E-SCH-001",
+    "size": 305261,
+    "warnings": [
+      "Page 1: \"ISSUED FOR REVIEW\" 残留 — IFR 印章未清除",
+      "Page 2: 缺少 AS BUILT 印章",
+      "Page 3: 缺少 AS BUILT 印章",
+      "Page 1: 尺寸异常 (595x842 vs 多数页 842x595) — 可能是 Model tab [需人工检查]"
+    ],
+    "verdict": "ESCALATE"
+  },
   "2.SA/GG-31 Warnertown BESS/Design/Engineering/1. Drawings/5. As Built/3. As Built Client/GG31-E-SLD-001 REV 1 Single Line Diagram_AS BUILT.pdf": {
     "doc_id": "GG31-E-SLD-001",
-    "size": 306765,
+    "size": 268753,
     "warnings": [],
     "verdict": "PASS"
   },
@@ -599,6 +815,14 @@
     "size": 872615,
     "warnings": [
       "Page 1: AS BUILT 印章出现 2 次 (重复)"
+    ],
+    "verdict": "RETRYABLE"
+  },
+  "2.SA/LMS/Design/Engineering/1. Drawings/5. As Built/3. As Built/50023-CA-011 REV 3 HV RMU Cable Pit Civil Layout_AS BUILT.pdf": {
+    "doc_id": "50023-CA-011",
+    "size": 814827,
+    "warnings": [
+      "Page 3: AS BUILT 印章出现 2 次 (重复)"
     ],
     "verdict": "RETRYABLE"
   },
@@ -632,21 +856,9 @@
     "warnings": [],
     "verdict": "PASS"
   },
-  "2.SA/LMS/Design/Engineering/1. Drawings/5. As Built/3. As Built/50023-EL-001_Rev1 - POWER STATION SINGLE LINE DIAGRAM_As Built.pdf": {
-    "doc_id": "50023-EL-001",
-    "size": 1016910,
-    "warnings": [],
-    "verdict": "PASS"
-  },
   "2.SA/LMS/Design/Engineering/1. Drawings/5. As Built/3. As Built/50023-EL-002 REV 5 Protection Key Diagram_AS BUILT.pdf": {
     "doc_id": "50023-EL-002",
     "size": 1242835,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/LMS/Design/Engineering/1. Drawings/5. As Built/3. As Built/50023-EL-002_Rev 1 - PROPOSED BESS_PROTECTION KEY DIAGRAM_As Built.pdf": {
-    "doc_id": "50023-EL-002",
-    "size": 1284367,
     "warnings": [],
     "verdict": "PASS"
   },
@@ -662,122 +874,11 @@
     "warnings": [],
     "verdict": "PASS"
   },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-001_Civil Site Layout Plan_RevD-AsBuilt.pdf": {
+  "2.SA/S445 Data Centre/Engineering/Design/1. Drawings/4. As Built/GG23-C-PLN-001 SITE PLAN _rev1_AS BUILT.pdf": {
     "doc_id": "GG23-C-PLN-001",
-    "size": 2125128,
+    "size": 3867907,
     "warnings": [],
     "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-002-1 Civil Coordinate Design_revC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-002",
-    "size": 508177,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-002-1 Fence Coordinate Design_revC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-002",
-    "size": 331018,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-002-3 Electrical Coordinate Design_revD_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-002",
-    "size": 825570,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-003_Fence & Gate Layout Plan_RevC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-003",
-    "size": 323326,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-004_Track Hardstand_RevD_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-004",
-    "size": 458978,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-005_Trench Alignment Layout Plan_RevE_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-005",
-    "size": 3431559,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-006_MVPS Foundation_RevC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-006",
-    "size": 607688,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-007_DC Combiner Support_RevE_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-007",
-    "size": 246318,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-008_HVSB Foundation_RevC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-008",
-    "size": 919228,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-009_BESS Foundation_RevC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-009",
-    "size": 951527,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-010_LC Foundation_RevC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-010",
-    "size": 235471,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-011_EIP Foundation_RevC_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-011",
-    "size": 325225,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-C-PLN-013_Light Pole Foundation_REV C_AS BUILT.pdf": {
-    "doc_id": "GG23-C-PLN-013",
-    "size": 162235,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-BLD-001_Auxiliary Cable Block Diagram_RevE_AS BUILT.pdf": {
-    "doc_id": "GG23-E-BLD-001",
-    "size": 281069,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-PLN-001_DC Cable Route Layout Plan_RevC_asBuilt.pdf": {
-    "doc_id": "GG23-E-PLN-001",
-    "size": 2017944,
-    "warnings": [],
-    "verdict": "PASS"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-PLN-003-COMMNUNICATION CABLE ROUTE PLAN_rC_asbuilt.pdf": {
-    "doc_id": "GG23-E-PLN-003",
-    "size": 1192666,
-    "warnings": [
-      "Page 1: \"FOR CONSTRUCTION\" 残留 — IFC 印章未清除",
-      "Page 1: 缺少 AS BUILT 印章",
-      "Page 2: \"FOR CONSTRUCTION\" 残留 — IFC 印章未清除",
-      "Page 2: 缺少 AS BUILT 印章",
-      "Page 3: \"FOR CONSTRUCTION\" 残留 — IFC 印章未清除",
-      "Page 3: 缺少 AS BUILT 印章"
-    ],
-    "verdict": "RETRYABLE"
-  },
-  "2.SA/S445 South Hummocks/Engineering/Design/1. Drawings/5. As Built/GG23-E-SLD-001_Single Line Diagram_RevF_AsBuilt.pdf": {
-    "doc_id": "GG23-E-SLD-001",
-    "size": 254511,
-    "warnings": [
-      "Page 1: 印章漂浮在图面中部、未贴页边 (x 79%-92%, y 77%-87%) [需人工检查]"
-    ],
-    "verdict": "ESCALATE"
   },
   "7.New Zealand/Tatua Solar Farm/1. Drawings/6.AS Built/TSF-EN-ELE-DIA-02-1.0_Auxiliary Cable Block Diagram_AS BUILT.pdf": {
     "doc_id": "TSF-EN-ELE",

@@ -43,8 +43,19 @@ from pathlib import Path
 V6 = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(V6))
 
-PROJECTS_ROOT = Path(
-    r"C:\Users\jilin\GREEN GOLD ENERGY Dropbox\Projects\Project (EPC)")
+# Two machines, two profiles (jilin / ACE): first one that exists. A missing root
+# used to make EVERY golden PDF read as "MISSING" (2026-12-08: 122 false drifts on
+# the ACE machine) — callers must check root_ok() and refuse to run instead.
+_ROOT_CANDIDATES = [
+    Path.home() / "GREEN GOLD ENERGY Dropbox" / "Projects" / "Project (EPC)",
+    Path(r"C:\Users\ACE\GREEN GOLD ENERGY Dropbox\Projects\Project (EPC)"),
+    Path(r"C:\Users\jilin\GREEN GOLD ENERGY Dropbox\Projects\Project (EPC)"),
+]
+PROJECTS_ROOT = next((p for p in _ROOT_CANDIDATES if p.is_dir()), _ROOT_CANDIDATES[0])
+
+
+def root_ok() -> bool:
+    return PROJECTS_ROOT.is_dir()
 
 # Top-level entries never scanned (archived, templates, org charts).
 _SKIP_TOP = ("6.Archived", "### PROJECT TEMPLATE", "### GGE Org. Chart")
