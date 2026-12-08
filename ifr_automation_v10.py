@@ -6544,8 +6544,13 @@ class IFCManager(IFCStampMixin):
     DEFAULT_TITLE_BLOCK = "ACE-Wanertown_Siyuan"
     REV_ROWS = 6  # max revision history rows in title block
 
-    # Personnel TAG suffixes per row (prefixed by row number, e.g. 1DRAWN, 2DRAWN)
-    PERSONNEL_TAGS = ['DRAWN', 'CHECK', 'ENGINEER', 'QA', 'PROJECT']
+    # Personnel TAG suffixes per row (prefixed by row number, e.g. 1DRAWN, 2DRAWN).
+    # Union of every frame family: Warnertown (DRAWN/CHECK/ENGINEER/QA) and the
+    # DES/DRN/APP frames (DESIGNED/APPROVED — Forbes, Coleambally, LMS, Tatua). Tags a
+    # frame lacks are skipped by the `in attrs` guards. The Warnertown-only list left
+    # DES/APP blank on every IFC row of a DES/APP frame (NSW113 C-PLN-006/008/009 Rev0).
+    PERSONNEL_TAGS = ['DESIGNED', 'DRAWN', 'CHECK', 'APPROVED',
+                      'ENGINEER', 'QA', 'PROJECT']
 
     def __init__(self, project_path, dry_run=False, title_block_name=None,
                  native_root=None, ifc_output=None, preserve_ifr=False):
@@ -10895,6 +10900,111 @@ class ApprovedIFCManager(IFCStampMixin):
             pass
         return res
 
+    def backfill_ifc_personnel(self, keys: Optional[set] = None) -> Dict:
+        """IFC rows that left a personnel cell blank (DES/APP before 2026-12-09: IFCManager's
+        PERSONNEL_TAGS lacked DESIGNED/APPROVED) → fill each blank from the nearest earlier row
+        of the same column, save the IFC DWG, re-publish its PDF in place (same rev).
+        Only for IFCs never sent (submissions ledger; "no TSMT series" = nothing ever sent);
+        sent ones are reported, never touched. Old PDF + change map → _state/<proj>/replot/.
+        Dry-run opens nothing: it lists the candidates (every IFC PDF with a same-stem DWG).
+        Refuses while acad.exe is up (never attach to the PM's session)."""
+        res = {'filled': [], 'clean': [], 'skipped': [], 'errors': [], 'diffs': []}
+        ifc_dir = self.project_path / "Design/Engineering/1. Drawings/4. IFC(Client)"
+        led = ifc_submissions(self.project_path, max_age_h=1, refresh=True)
+        no_tsmt = 'no TSMT series' in str(led.get('error') or '')
+        dwgs = _latest_doc_dwgs(self.project_path)
+        plan = []
+        for pdf in sorted(ifc_dir.glob('*_IFC.pdf')):      # 4. IFC paths are short: plain is fine
+            key = _doc_key(pdf.name)
+            if not key or (keys and key not in keys):
+                continue
+            dw = dwgs.get(key)
+            if not dw or dw.stem.lower() != pdf.stem.lower():
+                res['skipped'].append(f"{key}: 最新 DWG 不是同名 IFC DWG ({dw.name if dw else '无'}) —— 不动")
+                continue
+            st = ({'verdict': 'unsubmitted', 'in_place_ok': True} if no_tsmt
+                  else ifc_submit_status(pdf.name, None, led))
+            if st['verdict'] != 'unsubmitted':
+                res['skipped'].append(f"{key}: 交付状态 {st['verdict']} {st.get('ref') or st.get('note') or ''} —— 已发/不明不原地改")
+                continue
+            plan.append((key, pdf, dw))
+        if self.dry_run:
+            res['plan'] = [k for k, _, _ in plan]
+            return res
+        if not plan:
+            return res
+        if _acad_running():
+            res['errors'].append("AutoCAD 正开着 —— 不接管你的会话, 关掉后再跑")
+            return res
+        bk_dir = machine_state_dir(self.project_path) / "replot"
+        bk_dir.mkdir(exist_ok=True)
+        ts = f"{datetime.now():%Y%m%d_%H%M%S}"
+        ifc_mgr = IFCManager(self.project_path, dry_run=False, title_block_name=self.title_block_name,
+                             native_root=self.native_root, ifc_output=self.ifc_output, preserve_ifr=True)
+        acad = ifc_mgr._get_acad()
+        g = ifc_mgr._safe_get_text
+        for key, pdf, dw in plan:
+            plain = Path(str(dw).removeprefix('\\\\?\\'))
+            short, cleanup = AsBuiltManager._shortpath_open_target(ifc_mgr, plain)
+            doc = None
+            try:
+                while acad.Documents.Count > 0:
+                    acad.Documents.Item(0).Close(False)
+                doc = ifc_mgr._com_retry(lambda: acad.Documents.Open(short))
+                time.sleep(3)
+                changes = []
+                for _tb, attrs, _sp, _lay in ifc_mgr._find_all_title_blocks(doc):
+                    for n in range(1, ifc_mgr.REV_ROWS + 1):
+                        d = attrs.get(f"{n}DESCRIPTION")
+                        if not attrs.get(f"{n}REV") or d is None or 'CONSTRUCTION' not in g(d).upper():
+                            continue
+                        for tag in ifc_mgr.PERSONNEL_TAGS:
+                            a = attrs.get(f"{n}{tag}")
+                            if a is None or g(a).strip():
+                                continue
+                            src = next((g(attrs[f"{e}{tag}"]).strip() for e in range(n - 1, 0, -1)
+                                        if f"{e}{tag}" in attrs and g(attrs[f"{e}{tag}"]).strip()), '')
+                            if src and ifc_mgr._safe_set_text(a, src):
+                                changes.append(f"Rev{g(attrs[f'{n}REV']).strip()} {tag}={src}")
+                if not changes:
+                    res['clean'].append(key)
+                    doc.Close(False)
+                    doc = None
+                    continue
+                doc.Save()
+                doc.Close(False)
+                doc = None
+                old = bk_dir / f"{pdf.stem}.{ts}.old.pdf"
+                shutil.copy2(str(pdf), str(old))
+                before = pdf.stat().st_mtime
+                ok = ifc_mgr._publish_single_pdf(acad, Path(short), Path(str(pdf).removeprefix('\\\\?\\')))
+                if not ok or pdf.stat().st_mtime <= before:
+                    shutil.copy2(str(old), str(pdf))
+                    res['errors'].append(f"{key}: DWG 已补 {changes} 但 PDF 没重出 (被占用?), 旧 PDF 已放回")
+                    continue
+                tn = trim_pdf_to_reference(pdf, old)
+                if tn and '未截页' in tn:
+                    res['errors'].append(f"{key}: {tn}")
+                ifc_source_mark_dwg(self.project_path, key, dw, note=f"personnel backfill {ts}")
+                res['filled'].append(f"{key}: " + ", ".join(dict.fromkeys(changes)))
+                res['diffs'].append(_pdf_change_map(old, pdf, bk_dir / f"{pdf.stem}.{ts}"))
+            except Exception as e:
+                res['errors'].append(f"{key}: {e}")
+            finally:
+                if doc is not None:
+                    try:
+                        doc.Close(False)
+                    except Exception:
+                        pass
+                cleanup()
+        try:
+            while acad.Documents.Count > 0:
+                acad.Documents.Item(0).Close(False)
+            acad.Quit()
+        except Exception:
+            pass
+        return res
+
     # ── Batch Orchestrator ───────────────────────────────────────────────
 
     def batch_convert_approved(self, force_doc_ids: Optional[set] = None,
@@ -11887,9 +11997,7 @@ class AsBuiltManager(IFCManager):
     _FORCE_COLOUR = True
 
     LMS_TITLE_BLOCKS = {"Coleamablly", "Riverina_tellhow"}
-
-    PERSONNEL_TAGS = ['DESIGNED', 'DRAWN', 'CHECK', 'APPROVED',
-                      'ENGINEER', 'QA', 'PROJECT']
+    # PERSONNEL_TAGS inherited from IFCManager (same full list, one copy).
 
 
     _NATIVE_CANDIDATES = [

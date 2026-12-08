@@ -17,6 +17,12 @@ Usage:
   python run_pipeline_cli.py "<keyword>" --ifc-status [--execute]  # internal DLV ← issued IFC PDFs
   python run_pipeline_cli.py "<keyword>" --replot-stale [--bump] [--execute] [--only KEY ...]  # stale IFC → 4. IFC only
   python run_pipeline_cli.py "<keyword>" --sync-13 [--execute] [--only KEY ...]   # QA-gated 13 Client Sharepoint write
+  python run_pipeline_cli.py "<keyword>" --backfill-personnel [--execute] [--only KEY ...]  # blank DES/APP on IFC rows → filled, same rev
+
+--backfill-personnel: IFC rows written before 2026-12-09 left DES/APP blank on DESIGNED/APPROVED
+frames. Fills each blank from the nearest earlier row of that column in the IFC DWG, saves, re-publishes
+the PDF in place. Never-sent IFCs only; old PDF + change map in _state/<project>/replot/. Refuses
+while AutoCAD is open.
 
 --replot-stale: every stale IFC that may be redone at the SAME rev (submissions ledger: never sent,
 or changed within 24h of sending = contingency) is brought back in line: designer-edited IFC DWG →
@@ -210,6 +216,23 @@ def main(argv):
                 print(f"  [{k}] {x}")
         for d in r.get("diffs") or []:
             print(f"  [diff] {d['file']}: 每页变化% {d['pages']} {d.get('pages_count', '')}")
+        _emit("error" if r.get("errors") else "ok", project=project.project_name,
+              dry_run=not execute, **r)
+        return 1 if r.get("errors") else 0
+    if "--backfill-personnel" in args:
+        try:
+            from ifr_automation_v10 import ApprovedIFCManager
+            r = ApprovedIFCManager(Path(project.project_path), dry_run=not execute).backfill_ifc_personnel(only)
+        except Exception as e:
+            _emit("error", stage="backfill_personnel", project=project.project_name, message=str(e))
+            return 1
+        for x in r.get("plan") or []:
+            print(f"  [plan] {x}")
+        for k in ("filled", "clean", "skipped", "errors"):
+            for x in r.get(k) or []:
+                print(f"  [{k}] {x}")
+        for d in r.get("diffs") or []:
+            print(f"  [diff] {d['file']}: 每页变化% {d['pages']}")
         _emit("error" if r.get("errors") else "ok", project=project.project_name,
               dry_run=not execute, **r)
         return 1 if r.get("errors") else 0
