@@ -8,6 +8,9 @@ Scope = asbuilt-native-folder-standard, nothing more:
   * loose junk (.bak .dwl .log .err .sv$ ~$) → Superseded/
   * older revs below the loose master, byte-identical "- Copy" DWGs → Superseded/
   * drawings OPEN right now (fresh .dwl) are skipped entirely
+  * the same for drawings filed in `Reports/Civil & Structure|Electrical/<report>/`
+    (mainv3 rule 2b): older letter revs below that drawing's latest → Superseded/
+    (`AsBuiltManager.tidy_report_drawings`)
   * DWG/BAK sitting loose at `1. Drawings` root (outside Native) → FLAG only:
     it has no doc number yet, a human assigns one.
 Everything moves, nothing is deleted. No AutoCAD.
@@ -33,6 +36,8 @@ def main() -> int:
         mgr = AsBuiltManager(str(proj), dry_run=not apply)
         acts = mgr.canonicalize_dead_dirs(report_only=not apply)
         acts += mgr.cleanup_native_loose(report_only=not apply)
+        # structural drawings filed in report folders (mainv3 §5.3 rule 2b) — same standard
+        acts += mgr.tidy_report_drawings(report_only=not apply)
         for a in acts:
             rec = {"doc_id": a.get("doc_id"), "kind": a.get("kind"),
                    "name": Path(str(a.get("path") or a.get("dir") or "")).name,

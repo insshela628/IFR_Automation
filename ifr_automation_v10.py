@@ -12368,35 +12368,43 @@ class AsBuiltManager(IFCManager):
         for doc_folder in sorted(native.iterdir()):
             if not doc_folder.is_dir():
                 continue
-            try:
-                dead = [d for d in doc_folder.iterdir()
-                        if d.is_dir() and _RE_DEAD_DIR.match(d.name)]
-            except (OSError, PermissionError):
+            actions += self._canon_dead_dirs_in(doc_folder, report_only)
+        return actions
+
+    def _canon_dead_dirs_in(self, doc_folder: Path, report_only: bool,
+                            doc_id: Optional[str] = None) -> List[Dict]:
+        """One doc-folder's dead-versions folders → ONE 'Superseded' (rename/merge)."""
+        actions: List[Dict] = []
+        try:
+            dead = [doc_folder / e.name for e in os.scandir(to_long_path(doc_folder))
+                    if e.is_dir() and _RE_DEAD_DIR.match(e.name)]
+        except (OSError, PermissionError):
+            return actions
+        if doc_id is None:
+            doc_id, _ = _parse_folder_name(doc_folder.name)
+        for d in dead:
+            if d.name == 'Superseded':
                 continue
-            for d in dead:
-                if d.name == 'Superseded':
-                    continue
-                canon = doc_folder / 'Superseded'
-                doc_id, _ = _parse_folder_name(doc_folder.name)
-                if report_only:
-                    actions.append({'doc_id': doc_id, 'kind': 'canon_dead_dir',
-                                    'path': str(d), 'to': 'Superseded', 'moved': False})
-                    continue
-                try:
-                    if d.name.lower() == 'superseded':          # case-only rename
-                        tmp = doc_folder / f'__canon_{uuid.uuid4().hex[:6]}'
-                        to_long_path(d).rename(to_long_path(tmp))
-                        to_long_path(tmp).rename(to_long_path(canon))
-                    elif to_long_path(canon).is_dir():          # merge into existing
-                        for ch in list(to_long_path(d).iterdir()):
-                            self._move_to_ss(ch, canon)
-                        to_long_path(d).rmdir()
-                    else:
-                        to_long_path(d).rename(to_long_path(canon))
-                    actions.append({'doc_id': doc_id, 'kind': 'canon_dead_dir',
-                                    'path': str(d), 'to': 'Superseded', 'moved': True})
-                except Exception as e:
-                    logging.warning(f"[Native-canon] {d.name} 归一失败: {e}")
+            canon = doc_folder / 'Superseded'
+            if report_only:
+                actions.append({'doc_id': doc_id, 'kind': 'canon_dead_dir',
+                                'path': str(d), 'to': 'Superseded', 'moved': False})
+                continue
+            try:
+                if d.name.lower() == 'superseded':          # case-only rename
+                    tmp = doc_folder / f'__canon_{uuid.uuid4().hex[:6]}'
+                    to_long_path(d).rename(to_long_path(tmp))
+                    to_long_path(tmp).rename(to_long_path(canon))
+                elif to_long_path(canon).is_dir():          # merge into existing
+                    for e in list(os.scandir(to_long_path(d))):
+                        self._move_to_ss(d / e.name, canon)
+                    to_long_path(d).rmdir()
+                else:
+                    to_long_path(d).rename(to_long_path(canon))
+                actions.append({'doc_id': doc_id, 'kind': 'canon_dead_dir',
+                                'path': str(d), 'to': 'Superseded', 'moved': True})
+            except Exception as e:
+                logging.warning(f"[Native-canon] {d.name} 归一失败: {e}")
         return actions
 
     @staticmethod
@@ -12635,8 +12643,8 @@ class AsBuiltManager(IFCManager):
     def _open_dwg_stems(self, doc_folder: Path) -> set:
         """Lower-cased stems whose .dwl/.dwl2 lock is younger than _LIVE_LOCK_SEC."""
         now = time.time(); out = set()
-        try:
-            for e in os.scandir(doc_folder):
+        try:   # long-path safe: a bare scandir on >260 chars fails → empty set → guard off
+            for e in os.scandir(to_long_path(doc_folder)):
                 low = e.name.lower()
                 if e.is_file() and (low.endswith('.dwl') or low.endswith('.dwl2')):
                     if now - e.stat().st_mtime < self._LIVE_LOCK_SEC:
@@ -12649,7 +12657,7 @@ class AsBuiltManager(IFCManager):
         """{copy_name: original_name} for copy-named DWGs byte-identical to a sibling."""
         out: Dict[str, str] = {}
         try:
-            dwgs = {e.name: e for e in os.scandir(doc_folder)
+            dwgs = {e.name: e for e in os.scandir(to_long_path(doc_folder))
                     if e.is_file() and e.name.lower().endswith('.dwg')}
         except OSError:
             return out
@@ -12793,6 +12801,86 @@ class AsBuiltManager(IFCManager):
                                         'path': str(child), 'moved': False,
                                         'flag': True, 'why': why})
                 # any other extension (rare) is left untouched — conservative
+        return actions
+
+    # ── Report-folder drawings (mainv3 §5.3 rule 2b) ─────────────────────
+    _REPORT_SKIP_DIRS = ('appendix', 'template', 'templates')
+
+    def tidy_report_drawings(self, report_only: bool = True) -> List[Dict]:
+        """Hold the drawings that live in REPORT folders to the Native standard.
+
+        Structural/foundation drawings (C-PLN/C-DET) are filed beside their report
+        in `Reports/Civil & Structure/<RPT folder>/`, never in 1. Native (mainv3
+        §5.3 rule 2b), so cleanup_native_loose / ApprovedIFCManager._cleanup_native_folder
+        never saw them: GG38 RPT-006 piled PLN-009 RevA..RevF + .bak beside the
+        Rev0_IFC master, dead folder still named 'SS' (PM 2026-12-08).
+
+        Same version rule as the IFC-time Native cleanup, per DRAWING doc-key
+        parsed from the DWG filename (the folder carries the report's doc-id):
+          - dead-versions folder → ONE 'Superseded'
+          - .bak/.dwl/.log/... junk + byte-identical copies → Superseded/
+          - letter (IFR) revs below that drawing's highest letter → Superseded/
+          - the highest letter rev + every numbered/IFC DWG + no-rev DWGs → stay
+        Report files (docx/pdf/xlsx) and subfolders (STK/Appendix/Model) are not
+        touched. Drawings open right now (fresh .dwl) are skipped entirely.
+        Moves only, reversible. Returns action dicts like cleanup_native_loose."""
+        actions: List[Dict] = []
+        for rel in self._EXTRA_DRAWING_SOURCES:
+            root = self.project_path / rel
+            try:
+                kids = sorted(e.name for e in os.scandir(to_long_path(root)) if e.is_dir())
+            except OSError:
+                continue
+            for name in kids:
+                low = name.lower()
+                if _RE_DEAD_DIR.match(name) or low in self._REPORT_SKIP_DIRS:
+                    continue
+                folder = root / name
+                rid, _ = _parse_folder_name(name)
+                actions += self._canon_dead_dirs_in(folder, report_only, doc_id=rid)
+                actions += self._tidy_report_folder(folder, rid, report_only)
+        return actions
+
+    def _tidy_report_folder(self, folder: Path, rid: Optional[str],
+                            report_only: bool) -> List[Dict]:
+        actions: List[Dict] = []
+        try:
+            files = [e.name for e in os.scandir(to_long_path(folder)) if e.is_file()]
+        except OSError:
+            return actions
+        if not any(n.lower().endswith('.dwg') for n in files):
+            return actions                        # pure report folder: nothing of ours
+        ss_dir = self._ab_superseded_dir(folder)
+        open_stems = self._open_dwg_stems(folder)
+        dup_copies = self._identical_copy_dwgs(folder)
+
+        def move(n: str, kind: str, did, why: str = ''):
+            moved = True if report_only else self._move_to_ss(folder / n, ss_dir)
+            actions.append({'doc_id': did, 'kind': kind, 'path': str(folder / n),
+                            'moved': moved, 'why': why, 'report_folder': rid})
+
+        letters: Dict[str, List[Tuple[str, str]]] = {}
+        for n in sorted(files):
+            stem, ext = os.path.splitext(n)
+            if stem.lower() in open_stems:
+                continue                          # drawing is open — touch nothing of it
+            if n.startswith('~$') or ext.lower() in self._NATIVE_JUNK_EXT:
+                move(n, 'stray_bak', _doc_key(n) or rid)
+                continue
+            if ext.lower() != '.dwg':
+                continue                          # report docx/pdf/xlsx: not ours
+            if n in dup_copies:
+                move(n, 'identical_copy', _doc_key(n), f'byte-identical to {dup_copies[n]}')
+                continue
+            key = _doc_key(n)
+            rt, rev = _classify_dwg(n)
+            if key and rt == 'IFR':
+                letters.setdefault(key, []).append((rev, n))
+        for key, revs in letters.items():
+            top = max(r for r, _ in revs)
+            for r, n in revs:
+                if r < top:
+                    move(n, 'superseded_rev', key, f'Rev{r} < Rev{top}')
         return actions
 
     # ── AS BUILT deliverable folder type hygiene ─────────────────────────
