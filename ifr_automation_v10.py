@@ -10959,6 +10959,19 @@ class ApprovedIFCManager(IFCStampMixin):
 
             dwg_info = self._scan_native_dwgs(native_folder, doc_id)
             if not dwg_info:
+                try:
+                    ifc_master = any(
+                        e.is_file() and re.search(r'(?i)_IFC\.dwg$', e.name)
+                        and (_extract_doc_id_standalone(e.name) or '').upper() == doc_id.upper()
+                        for e in os.scandir(to_long_path(native_folder)))
+                except OSError:
+                    ifc_master = False
+                if ifc_master:
+                    # standard state after IFC: IFR DWG filed in Superseded, the
+                    # IFC DWG is the master — changes go through replot_stale/--bump
+                    result.setdefault('ifc_master', []).append(doc_id)
+                    print(f"    {doc_id}: 已是 IFC 主版 (IFR 已归 Superseded), 改动走 replot_stale")
+                    continue
                 result['native_not_found'].append(doc_id)
                 print(f"    {doc_id}: 文件夹 {native_folder.name} 中无有效 IFR DWG")
                 continue
@@ -12548,6 +12561,9 @@ class AsBuiltManager(IFCManager):
         # loss. >1 distinct title signature → defer the whole doc-id to manual;
         # only an _exp export intermediate is still safe to move.
         sigs = {_ab_title_signature(n[:-4], fid) for n, _ in own}
+        # a bare rev tag ('GG38-C-PLN-001_rA' → 'RA') carries no title: it can't be
+        # a different deliverable, so it doesn't count as a second title
+        sigs = {s for s in sigs if not re.fullmatch(r'(?:REV|R)?[A-Z]?\d{0,2}', s or '')} or sigs
         if len(sigs) > 1:
             for n, k in own:
                 if _RE_AB_EXP_MARK.search(n[:-4]):
@@ -12569,6 +12585,32 @@ class AsBuiltManager(IFCManager):
         maxk = max(k for _, k in own)
         winners = [n for n, k in own if k == maxk]
         master_is_ab = maxk[0] == 4
+        # IFC-tagged master (stage rank AB>IFC>IFR, skill rule 1): letter IFR revs
+        # and lower IFC revs below it are dead, same as below an AB master. Guard:
+        # an IFR DWG saved >1 day AFTER the IFC master = drawing went back to IFR
+        # (re-issue) → FLAG, never move. 2026-12-08 三宝联审 (Waterloo C-PLN-002-x
+        # had _rA/_rB + Rev0_IFC + Rev1_IFC flagged forever, never cleaned).
+        if (len(schemes) > 1 and maxk[0] == 3 and len(winners) == 1
+                and re.search(r'(?i)_ifc$', winners[0][:-4])):
+            def _mt(nm):
+                try:
+                    return os.stat(to_long_path(doc_folder / nm)).st_mtime
+                except OSError:
+                    return None
+            m_mt = _mt(winners[0])
+            for n, k in own:
+                if _RE_AB_EXP_MARK.search(n[:-4]):
+                    out.append((n, 'SUPERSEDE', 'export intermediate (_exp)'))
+                elif n == winners[0]:
+                    out.append((n, 'KEEP-MASTER', f'IFC master key={k}'))
+                else:
+                    t = _mt(n)
+                    if k[0] < 3 and (t is None or m_mt is None or t > m_mt + 86400):
+                        out.append((n, 'FLAG-AMBIGUOUS',
+                                    'IFR DWG newer than IFC master (re-issue to IFR?)'))
+                    else:
+                        out.append((n, 'SUPERSEDE', f'below IFC master (key={k} < {maxk})'))
+            return out
         if len(schemes) > 1 and not master_is_ab:
             for n, k in own:
                 if _RE_AB_EXP_MARK.search(n[:-4]):
