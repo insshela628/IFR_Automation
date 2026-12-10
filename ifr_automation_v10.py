@@ -9770,13 +9770,51 @@ def sharepoint_reconcile(project_path: Path, execute: bool = False, only: Option
     return out
 
 
+def _dwg_editor(dwg: Path) -> str:
+    """Who holds the DWG open: first line of its AutoCAD .dwl lock ('' if none/unreadable)."""
+    try:
+        raw = to_long_path(dwg.with_suffix('.dwl')).read_bytes()
+        return raw.decode('utf-8', 'ignore').replace('\x00', '').splitlines()[0].strip()
+    except (OSError, IndexError):
+        return ''
+
+
+def ifr_unplotted_report(project_path: Path, dwgs: Optional[Dict[str, Path]] = None,
+                         latest: Optional[Dict[str, Path]] = None) -> List[Dict]:
+    """Native DWG ahead of 2. IFR_internal: no IFR PDF for the doc at all, or the DWG carries a
+    later letter rev than the newest IFR PDF. The rest of the pipeline only sees IFR PDFs, so a
+    drawing that was drafted but never plotted is otherwise invisible (NSW113 E-PLN-005 Cable
+    Tray Routing RevA/RevB 2026-12: never queued). IFC-named DWGs belong to `unissued`."""
+    dwgs = _latest_doc_dwgs(project_path) if dwgs is None else dwgs
+    latest = _latest_ifr_pdfs(project_path) if latest is None else latest
+    out = []
+    for k, p in sorted(dwgs.items()):
+        if 'ifc' in p.stem.lower():
+            continue
+        ifr = latest.get(k)
+        if ifr is None and any(h.startswith(k + '-') or k.startswith(h + '-') for h in latest):
+            continue  # sheet-suffix split (002 vs 002-1/-2): the sheets are plotted
+        rev, irev = _letter_rev(p.stem), (_letter_rev(ifr.stem) if ifr else '')
+        if ifr is not None and not (rev and rev > irev):
+            continue
+        out.append({"doc_key": k, "dwg": p.name, "rev": rev, "ifr_rev": irev,
+                    "mtime": f"{datetime.fromtimestamp(p.stat().st_mtime):%m-%d %H:%M}",
+                    "draft": bool(re.search(r'draft|prelim|wip', p.stem, re.I)),
+                    "editor": _dwg_editor(p)})
+    return out
+
+
 def ifc_freshness_report(project_path: Path) -> Dict:
     """Read-only daily check (no COM): every IFC in 4. IFC(Client) vs its latest IFR source.
     stale[].submit = `ifc_submit_status` vs the submissions ledger: in_place_ok (never sent, or
     changed within SUBMIT_GRACE_H of sending) → same-rev re-plot; bump / unknown → PM call.
-    stale[].transmitted kept for old readers = sent at all."""
+    stale[].transmitted kept for old readers = sent at all. unplotted[] = `ifr_unplotted_report`."""
     ifc_dir = project_path / "Design/Engineering/1. Drawings/4. IFC(Client)"
     out = {"checked": 0, "stale": [], "ifc_dir": ifc_dir.exists()}
+    try:
+        out["unplotted"] = ifr_unplotted_report(project_path)
+    except Exception as e:
+        out["unplotted_error"] = f"{type(e).__name__}: {e}"
     if not ifc_dir.exists():
         return out
     latest, sources = _latest_ifr_pdfs(project_path), _ifc_source_load(project_path)
@@ -9801,6 +9839,8 @@ def ifc_freshness_report(project_path: Path) -> Dict:
                        for k, p in sorted(dwgs.items())
                        if 'ifc' in p.stem.lower() and k not in have
                        and not any(h and h.startswith(k + '-') for h in have)]
+    # a doc already at IFC is reported by stale[] (DWG edited after IFC PDF), not twice
+    out["unplotted"] = [u for u in out.get("unplotted", []) if u["doc_key"] not in have]
     return out
 
 
